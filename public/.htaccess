@@ -1,0 +1,9 @@
+Options -Indexes
+RewriteEngine On
+
+# Si le fichier ou dossier existe réellement → le servir directement (CSS, JS, images...)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Sinon → tout passer à index.php
+RewriteRule ^ index.php [QSA,L]
